@@ -225,8 +225,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 <section class="req" id="request" data-view="requests">
   <div class="wrap">
     <div>
-      <h2>REQUEST A <span>PLAYER</span></h2>
-      <p>Want a pack that's not here? Drop the player and it goes on the list.</p>
+      <h2>REQUEST <span>OR SEND</span></h2>
+      <div class="rtabs" role="tablist"><button type="button" class="on" data-m="req">Request a player</button><button type="button" data-m="send">Send a pack</button></div>
+      <p id="rIntro">Want a pack that's not here? Drop the player and it goes on the list.</p>
       <form id="reqForm">
         <input type="hidden" name="form-name" value="request"><p hidden><label>Skip <input name="bot-field"></label></p>
         <label>Player name<input id="rName" name="player" required maxlength="60" placeholder="e.g. Ja Morant" autocomplete="off"></label>
@@ -237,6 +238,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
         <label>Clip type (optional)<input id="rType" name="clip_type" maxlength="80" placeholder="Dunks, celebrations, slow-mo…"></label>
         <label>Your @ (optional)<input id="rUser" name="instagram" maxlength="40" placeholder="@yourname"></label>
         <button class="send" id="rSend" type="submit">Send request on Instagram</button>
+      </form>
+      <form id="sendForm" class="sub" hidden>
+        <label>MEGA link<input id="sLink" required maxlength="200" inputmode="url" placeholder="https://mega.nz/folder/…" autocomplete="off"></label>
+        <label>Athlete<input id="sName" required maxlength="60" placeholder="e.g. Jahmyr Gibbs" autocomplete="off"></label>
+        <label>Sport<select id="sSport"><option>NFL</option><option>NBA</option><option>College</option><option>Other</option></select></label>
+        <label>Your @ (optional)<input id="sUser" maxlength="40" placeholder="@yourname"></label>
+        <p class="snote">Have a cover? Send the picture in the same DM after you paste.</p>
+        <button class="send" type="submit">Send pack on Instagram</button>
       </form>
     </div>
     <div class="top">
@@ -790,5 +799,26 @@ body[data-v=locked] #packs{padding-top:26px}body[data-v=locked] #limsec .subh.li
 .lockban{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;border-radius:16px;border:1.5px solid #ffd23f66;background:linear-gradient(90deg,#2a1a00,#14091f);text-decoration:none;box-shadow:0 0 24px #ffd23f1a}
 .lockban b{font:400 20px/1 Anton,sans-serif;color:#ffd23f;letter-spacing:.5px}.lockban span{font:800 13px/1.2 Inter,sans-serif;color:#fff}
 </style>
+<style>/* SENDIG_V1 */
+.req form[hidden]{display:none!important}
+.rtabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:0 0 14px}
+.rtabs button{flex:1;height:42px;border:0;border-radius:10px;background:none;color:var(--mute);font:800 14px/1 Inter,sans-serif;cursor:pointer}
+.rtabs button.on{background:linear-gradient(90deg,var(--acc),var(--hot));color:#fff}
+.sub{display:grid;gap:12px}.snote{margin:0!important;font-size:13px;color:#b8a6ff!important}
+</style>
+<script>
+{const $=i=>document.getElementById(i),R=$("reqForm"),S=$("sendForm"),I=$("rIntro");
+const toast=m=>{const el=$("toast");if(!el)return;el.textContent=m;el.classList.add("on");clearTimeout(window.__tt3);window.__tt3=setTimeout(()=>el.classList.remove("on"),2600)};
+const T={req:"Want a pack that's not here? Drop the player and it goes on the list.",send:"Made a logoless pack? Send the MEGA link and the player. We check every pack before it goes on the site."};
+document.querySelectorAll(".req .rtabs button").forEach(b=>b.onclick=()=>{const m=b.dataset.m;document.querySelectorAll(".req .rtabs button").forEach(x=>x.classList.toggle("on",x===b));R.hidden=m!=="req";S.hidden=m!=="send";I.textContent=T[m]});
+const isMega=u=>/^https:\/\/mega\.nz\/(file|folder)\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/.test(u.trim());
+S.addEventListener("submit",async e=>{e.preventDefault();const l=$("sLink").value.trim(),n=$("sName").value.trim();
+  if(!isMega(l)){toast("Paste a full MEGA link (with the # key)");return}if(!n){toast("Type the athlete");return}
+  const u=$("sUser").value.trim();
+  const msg="IsoLogoless pack: "+n+" ("+$("sSport").value+")\nMEGA: "+l+(u?"\nFrom: "+u:"");
+  try{await navigator.clipboard.writeText(msg)}catch(err){}
+  window.open("https://ig.me/m/isologoless","_blank","noopener");
+  S.reset();toast("Pack copied ✓ Paste it in the DM")});}
+</script>
 </body>
 </html>
