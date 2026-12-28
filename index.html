@@ -867,16 +867,18 @@ $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===
 </script>
 <style>/* BGVID_V1 */
 #bgVid{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#07050d;display:grid;place-items:center}
-#bgVid video{width:100%;height:auto;max-height:100%;aspect-ratio:16/9;object-fit:contain;opacity:.75;transition:opacity .6s;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+#bgVid canvas{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(22px) brightness(.75) saturate(1.2)}
+#bgVid video{position:relative;width:100%;height:auto;max-height:100%;aspect-ratio:16/9;object-fit:cover;opacity:.8;transition:opacity .6s;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+@media (min-aspect-ratio:4/3){#bgVid video{height:100%;max-height:none;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}}
 #bgVid video.fade{opacity:0}
 #bgVid:after{content:"";position:absolute;inset:0;background:linear-gradient(#07050d22,#07050d44)}
 </style>
-<div id="bgVid" aria-hidden="true"><video muted playsinline preload="auto" poster="bg/clips.jpg"></video></div>
+<div id="bgVid" aria-hidden="true"><canvas width="48" height="27"></canvas><video muted playsinline preload="auto" poster="bg/clips.jpg"></video></div>
 <script>{const v=document.querySelector("#bgVid video"),C=["bg/c1.mp4","bg/c2.mp4","bg/c3.mp4","bg/c4.mp4"];
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,sd=navigator.connection&&navigator.connection.saveData;
 if(!(rm||sd)){let q=[],last=null;const next=()=>{if(!q.length){q=C.slice().sort(()=>Math.random()-.5);if(q[0]===last&&q.length>1)q.push(q.shift())}last=q.shift();return last};
 const p=()=>v.play().catch(()=>{});const go=()=>{v.classList.add("fade");setTimeout(()=>{v.src=next();v.load();p();v.classList.remove("fade")},450)};
-v.muted=true;v.src=next();p();v.addEventListener("ended",go);v.addEventListener("error",go);
+v.muted=true;v.src=next();p();const cv=document.querySelector("#bgVid canvas"),cx=cv.getContext("2d");let lt=0;const loop=n=>{requestAnimationFrame(loop);if(n-lt<80||v.readyState<2||document.hidden)return;lt=n;try{cx.drawImage(v,0,0,48,27)}catch(e){}};requestAnimationFrame(loop);v.addEventListener("ended",go);v.addEventListener("error",go);
 document.addEventListener("visibilitychange",()=>{document.hidden?v.pause():p()});addEventListener("touchstart",p,{once:true,passive:true})}}</script>
 </body>
 </html>
