@@ -866,6 +866,7 @@ $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===
   if(a){a.title=n.name;a.href=n.lock?"#locked":"#packs";a.addEventListener("click",()=>setTimeout(()=>{const c=[...document.querySelectorAll("article.card h3")].find(h=>h.textContent===n.name);c&&c.closest("article").scrollIntoView({behavior:"smooth",block:"center"})},150))}}}
 </script>
 <style>/* BGVID_V1 */
+.hero::before,.hero::after{display:none!important}.hero{border-bottom:0!important}
 #bgVid{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#07050d;display:grid;place-items:center}
 #bgVid canvas{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(22px) brightness(.75) saturate(1.2)}
 #bgVid video{position:relative;width:100%;height:auto;max-height:100%;aspect-ratio:16/9;object-fit:cover;opacity:.8;transition:opacity .6s;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
