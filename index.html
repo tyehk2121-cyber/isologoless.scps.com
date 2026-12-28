@@ -354,7 +354,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 // link: your MEGA folder/file link. Leave "" to show "Coming soon".
 const packs=[
 {name:"Warriors Jordan Poole",img:"covers/poole-gsw.jpg",big:"Poole",sub:"Warriors",cat:"NBA",gb:0,q:"4K",c:["#1d428a","#ffc72c"],desc:"Logoless Jordan Poole clips from his Warriors days. Pack by Knick.",link:"https://mega.nz/file/cBJSQZJC#8246UAKTYGe4sKLoufYEMwut0tvhUOe81BM-uhymJHY",added:"2026-12-28"},
-{name:"Titans Carnell Tate",img:"covers/tate.jpg",big:"Tate",sub:"Titans",cat:"NFL",gb:0,q:"4K",c:["#0c2340","#4b92db"],desc:"Carnell Tate with the Titans. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/OooVTQZC#fpzAfq0dWowu6hgFN_g2vasHvBBLQbaNrSe8JaZ7KVc",added:"2026-12-28"},
+{name:"Titans Carnell Tate",img:"covers/tate.jpg",big:"Tate",sub:"Titans",cat:"NFL",gb:0,q:"4K",c:["#0c2340","#4b92db"],desc:"Carnell Tate with the Titans. 4K upscale. Pack by Knick.",parts:[{label:"Part 1",url:"https://mega.nz/file/K5ZjFYrR#SnWPd2l0qFLU_wtDulUBS8WXeYQKbwCDEOGk_ZsOaYc"},{label:"Part 2 (new clips)",url:"https://mega.nz/file/OooVTQZC#fpzAfq0dWowu6hgFN_g2vasHvBBLQbaNrSe8JaZ7KVc"}],link:"https://mega.nz/file/OooVTQZC#fpzAfq0dWowu6hgFN_g2vasHvBBLQbaNrSe8JaZ7KVc",added:"2026-12-28"},
 {name:"Colts Sauce Gardner",img:"covers/gardner.jpg",big:"Gardner",sub:"Colts",cat:"NFL",gb:0,q:"4K",c:["#002c5f","#1f6bff"],desc:"Logoless Sauce Gardner clips with the Colts. Pack by Knick.",link:"",added:"2026-12-28"},
 {name:"Cowboys CeeDee Lamb",img:"covers/lamb.jpg",big:"Lamb",sub:"Cowboys",cat:"NFL",gb:0,q:"4K",c:["#003594","#869397"],desc:"CeeDee Lamb with the Cowboys. 4K upscale. Pack by Knick.",link:"https://mega.nz/file/ap5QHZCA#St6L7Es7maHOT78tvIS467LzwEpCrNVVzozhRTyUre0",added:"2026-12-27"},
 {name:"Jets Garrett Wilson",img:"covers/gwilson.jpg",big:"Wilson",sub:"Jets",cat:"NFL",gb:0,q:"4K",c:["#125740","#1fe07a"],desc:"Logoless Garrett Wilson clips with the Jets. Pack by Knick.",link:"",added:"2026-12-27"},
@@ -450,7 +450,7 @@ function draw(){
       <div class="by">IsoLogoless${p.sub?" · "+esc(p.sub):""}</div>
     </div>`}
     <h3>${esc(p.name)}</h3>
-    <div class="pills"><span>${esc(p.cat)}</span></div>
+    <div class="pills"><span>${esc(p.cat)}</span>${p.len?`<span class="lenp">⏱ ${esc(p.len)}</span>`:""}${p.parts&&p.parts.length>1?`<span class="lenp">${p.parts.length} parts</span>`:""}</div>
     <div class="dls">${okLink(p.link)||p.lock?`↓ <b>${fmtN(counts[pid(p)]||0)}</b> downloads`:(p.wip?"Fixing the download":"Not out yet")}</div>
     ${okLink(p.link)
       ?`<a class="dl" href="${esc(p.link)}" target="_blank" rel="noopener" data-id="${esc(pid(p))}">↓ Download</a>`
@@ -820,6 +820,32 @@ S.addEventListener("submit",async e=>{e.preventDefault();const l=$("sLink").valu
   try{await navigator.clipboard.writeText(msg)}catch(err){}
   window.open("https://ig.me/m/isologoless","_blank","noopener");
   S.reset();toast("Pack copied ✓ Paste it in the DM")});}
+</script>
+<style>/* PARTS_V1 */
+.lenp{color:#ffd23f!important;border-color:#ffd23f55!important}
+#partSheet{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;background:#000a;padding:16px}
+#partSheet[hidden]{display:none}
+#partSheet .ps{width:min(440px,100%);display:grid;gap:10px;padding:18px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1230,#0d0916);box-shadow:0 30px 80px #000c;margin-bottom:max(8px,env(safe-area-inset-bottom))}
+#partSheet h4{margin:0;font:400 24px/1.05 Anton,sans-serif;letter-spacing:.3px}
+#partSheet p{margin:0;color:var(--mute);font-size:14px}
+#partSheet .pb{display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#07050d;color:#fff;font:800 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer}
+#partSheet .pb small{color:#ffd23f;font-weight:800}
+#partSheet .pb.done{border-color:#3ddc84;color:#3ddc84}
+#partSheet .both{border:0;background:linear-gradient(90deg,var(--acc),var(--hot));justify-content:center}
+#partSheet .x{height:44px;border-radius:12px;border:0;background:none;color:var(--mute);font:700 14px/1 Inter,sans-serif;cursor:pointer}
+</style>
+<div id="partSheet" hidden><div class="ps" role="dialog" aria-label="Choose download"><h4 id="psT"></h4><p>This pack comes in parts. Grab one, or both.</p><div id="psL" style="display:grid;gap:8px"></div><button class="x" type="button" id="psX">Close</button></div></div>
+<script>
+{const $=i=>document.getElementById(i),S=$("partSheet"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const find=href=>(window.__packs||[]).find(p=>p.parts&&p.parts.length>1&&(p.link===href||p.parts.some(x=>x.url===href)));
+const open=p=>{$("psT").textContent=p.name;
+  $("psL").innerHTML=p.parts.map((x,i)=>`<a class="pb" href="${esc(x.url)}" target="_blank" rel="noopener" data-i="${i}"><span>↓ ${esc(x.label||"Part "+(i+1))}</span><small>${x.len?"⏱ "+esc(x.len):""}</small></a>`).join("")+`<button class="pb both" type="button" id="psBoth">↓ Download both</button>`;
+  S.hidden=false;
+  $("psL").querySelectorAll("a.pb").forEach(a=>a.addEventListener("click",()=>a.classList.add("done")));
+  $("psBoth").onclick=()=>{const A=[...$("psL").querySelectorAll("a.pb")];let blocked=false;A.forEach((a,i)=>{const w=window.open(a.href,"_blank","noopener");if(w===null&&i>0)blocked=true;else a.classList.add("done")});
+    if(blocked){$("psBoth").textContent="Tap the part that didn't open ↑"}}};
+document.addEventListener("click",e=>{const a=e.target.closest("a.dl");if(!a||S.contains(a))return;const p=find(a.getAttribute("href"));if(!p)return;e.preventDefault();open(p)},true);
+$("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===S)S.hidden=true});}
 </script>
 </body>
 </html>
