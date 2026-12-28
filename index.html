@@ -100,7 +100,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
     <div class="ring"><span class="r1"></span><span class="r2"></span><img src="logo.jpg" alt="IsoLogoless cover"></div>
     <h2>FREE LOGOLESS <span>SCENEPACKS</span></h2>
     <p>Clean NBA + NFL clips for your edits. Tap download and it opens straight in MEGA.</p>
-    <div class="stats"><div><b id="stPacks">0</b><small>Packs</small></div><div><b id="stDl">0</b><small>Downloads</small></div><div class="on"><b id="stOn">1</b><small><i></i>Online now</small></div><div><b id="stViews">0</b><small>Scp views</small></div><div><b>4K</b><small>Upscaled</small></div><div><b>$0</b><small>Always free</small></div></div>
+    <div class="stats"><div><b id="stPacks">0</b><small>Packs</small></div><div><b id="stDl">0</b><small>Downloads</small></div><a class="latest" id="stLatest" href="#packs"><b id="stLast">…</b><small>Latest drop</small></a><div><b id="stViews">0</b><small>Scp views</small></div><div><b>4K</b><small>Upscaled</small></div><div><b>$0</b><small>Always free</small></div></div>
     <p class="use">Free to use · Tag <b>@isologoless</b> in your edit</p>
   </div>
 </section>
@@ -709,7 +709,7 @@ body{background-attachment:scroll!important}
 @keyframes onp{50%{opacity:.35}}
 </style>
 <script>
-// ===== Online now + site views =====
+// ===== Site views =====
 {const A="https://abacus.jasoncameron.dev",N="isologoless-scps",el=i=>document.getElementById(i);
 const f=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
 const get=k=>fetch(A+"/get/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
@@ -721,7 +721,7 @@ const SLOT=120000;let last=-1;
 const tick=async()=>{if(document.hidden)return;const b=Math.floor(Date.now()/SLOT);let cur;
   if(b!==last){last=b;cur=await hit("on-"+b)}else cur=await get("on-"+b);
   const prev=await get("on-"+(b-1));if(el("stOn"))el("stOn").textContent=f(Math.max(1,cur,Math.round(prev*.8)))};
-tick();setInterval(tick,45000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});}
+}
 </script>
 <style>
 /* LIMITED_V2 */
@@ -849,6 +849,19 @@ const open=p=>{$("psT").textContent=p.name;
     if(blocked){$("psBoth").textContent="Tap the part that didn't open ↑"}}};
 document.addEventListener("click",e=>{const a=e.target.closest("a.dl");if(!a||S.contains(a))return;const p=find(a.getAttribute("href"));if(!p)return;e.preventDefault();open(p)},true);
 $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===S)S.hidden=true});}
+</script>
+<style>/* LATEST_V1 */
+.stats a.latest{display:grid;padding:12px 6px;border-radius:16px;background:#120c1ef2;border:1px solid #ffffff14;text-decoration:none;min-width:0;cursor:pointer}
+.stats a.latest b{font-size:clamp(20px,4.8vw,30px)!important;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;line-height:1.25!important}
+.stats a.latest small{display:flex;align-items:center;justify-content:center;gap:5px}
+.stats a.latest small::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a1f;box-shadow:0 0 8px #ff5a1f}
+</style>
+<script>
+{const P=(window.__packs||[]).filter(p=>p.lock||/^https:\/\/mega\./.test(p.link||""));
+ if(P.length){const n=P.map((p,i)=>[p,i]).sort((a,b)=>(b[0].added||"").localeCompare(a[0].added||"")||a[1]-b[1])[0][0];
+  const parts=n.name.split(" "),short=parts.length>1&&!/^(The|All)$/.test(parts[0])?parts.slice(-1)[0]:n.name.replace(/^All Teams /,"");
+  const b=document.getElementById("stLast"),a=document.getElementById("stLatest");if(b)b.textContent=short;
+  if(a){a.title=n.name;a.href=n.lock?"#locked":"#packs";a.addEventListener("click",()=>setTimeout(()=>{const c=[...document.querySelectorAll("article.card h3")].find(h=>h.textContent===n.name);c&&c.closest("article").scrollIntoView({behavior:"smooth",block:"center"})},150))}}}
 </script>
 </body>
 </html>
