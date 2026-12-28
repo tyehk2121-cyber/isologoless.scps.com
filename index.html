@@ -480,7 +480,7 @@ const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("on");clea
 $("reqForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target,n=$("rName").value.trim();if(!n){toast("Type a player name");return}
-  const msg="IsoLogoless request: "+n+" ("+$("rSport").value+", "+$("rQual").value+")"+($("rType").value.trim()?" - "+$("rType").value.trim():"");
+  const msg="IsoLogoless request: "+n+" ("+$("rSport").value+", "+$("rQual").value+")"+($("rType").value.trim()?" - "+$("rType").value.trim():"")+($("rUser").value.trim()?"\nFrom: "+$("rUser").value.trim():"")+"\n(through the app)";
   try{await navigator.clipboard.writeText(msg)}catch(err){}
   window.open("https://ig.me/m/isologoless","_blank","noopener");
   f.reset();toast("Request copied ✓ Paste it in the DM");
@@ -816,7 +816,7 @@ const isMega=u=>/^https:\/\/mega\.nz\/(file|folder)\/[A-Za-z0-9_-]+#[A-Za-z0-9_-
 S.addEventListener("submit",async e=>{e.preventDefault();const l=$("sLink").value.trim(),n=$("sName").value.trim();
   if(!isMega(l)){toast("Paste a full MEGA link (with the # key)");return}if(!n){toast("Type the athlete");return}
   const u=$("sUser").value.trim();
-  const msg="IsoLogoless pack: "+n+" ("+$("sSport").value+")\nMEGA: "+l+(u?"\nFrom: "+u:"");
+  const msg="IsoLogoless pack: "+n+" ("+$("sSport").value+")\nMEGA: "+l+(u?"\nFrom: "+u:"")+"\n(through the app)";
   try{await navigator.clipboard.writeText(msg)}catch(err){}
   window.open("https://ig.me/m/isologoless","_blank","noopener");
   S.reset();toast("Pack copied ✓ Paste it in the DM")});}
