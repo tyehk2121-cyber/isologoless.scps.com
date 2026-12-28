@@ -865,5 +865,12 @@ $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===
   const b=document.getElementById("stLast"),a=document.getElementById("stLatest");if(b)b.textContent=short;
   if(a){a.title=n.name;a.href=n.lock?"#locked":"#packs";a.addEventListener("click",()=>setTimeout(()=>{const c=[...document.querySelectorAll("article.card h3")].find(h=>h.textContent===n.name);c&&c.closest("article").scrollIntoView({behavior:"smooth",block:"center"})},150))}}}
 </script>
+<style>/* BGVID_V1 */
+#bgVid{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#07050d}
+#bgVid video,#bgVid img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(1.1)}
+#bgVid:after{content:"";position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 30%,transparent,#07050d99 80%),linear-gradient(#07050d33,#07050d77)}
+</style>
+<div id="bgVid" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="bg/clips.jpg" src="bg/clips.mp4"></video></div>
+<script>{const v=document.querySelector("#bgVid video");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,sd=navigator.connection&&navigator.connection.saveData;if(rm||sd){v.removeAttribute("autoplay");v.removeAttribute("src");v.load()}else{v.muted=true;const p=()=>v.play().catch(()=>{});p();document.addEventListener("visibilitychange",()=>{document.hidden?v.pause():p()});addEventListener("touchstart",p,{once:true,passive:true})}}</script>
 </body>
 </html>
