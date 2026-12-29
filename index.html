@@ -446,7 +446,7 @@ $("detDlg").addEventListener("click",e=>{if(e.target.id==="detDlg")$("detDlg").h
 
 function draw(){
   try{localStorage.setItem("isoMaxDl",JSON.stringify(counts))}catch(e){}
-  {const sp=document.getElementById("stPacks"),sd=document.getElementById("stDl");if(sp)sp.textContent=packs.filter(p=>okLink(p.link)||p.lock).length;if(sd)sd.textContent=fmtN(Object.values(counts).reduce((a,b)=>a+(b|0),0));}
+  {const sp=document.getElementById("stPacks"),sd=document.getElementById("stDl");if(sp)sp.textContent=packs.filter(p=>okLink(p.link)||p.lock).length;if(sd){let tot=Object.values(counts).reduce((a,b)=>a+(b|0),0),mx=80;try{mx=Math.max(mx,+localStorage.getItem("isoMaxTotal")||0)}catch(e){}if(tot>mx){mx=tot;try{localStorage.setItem("isoMaxTotal",mx)}catch(e){}}sd.textContent=fmtN(mx)}} /* STATS_FLOOR_V1 */
   const q=$("q").value.trim().toLowerCase();
   const list=packs.filter(p=>!p.lock).filter(p=>p.soon?(cat==="All"&&!q):(cat==="All"||p.cat===cat||(cat==="Fav"&&favs.has(pid(p))))&&(!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)));
   if(sort==="new")list.sort((a,b)=>(b.added||"").localeCompare(a.added||""));if(sort==="top")list.sort((a,b)=>(counts[pid(b)]||0)-(counts[pid(a)]||0));
@@ -729,7 +729,7 @@ body{background-attachment:scroll!important}
 const f=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
 const get=k=>fetch(A+"/get/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
 const hit=k=>fetch(A+"/hit/"+N+"/"+k,{cache:"no-store"}).then(r=>r.ok?r.json():{value:0}).then(j=>Math.max(0,j.value|0)).catch(()=>0);
-let sv=0;try{sv=+localStorage.getItem("isoMaxViews")||0}catch(e){}const showV=n=>{if(n>sv){sv=n;try{localStorage.setItem("isoMaxViews",sv)}catch(e){}}if(el("stViews"))el("stViews").textContent=f(sv)};
+let sv=86;try{sv=Math.max(86,+localStorage.getItem("isoMaxViews")||0)}catch(e){}const showV=n=>{if(n>sv){sv=n;try{localStorage.setItem("isoMaxViews",sv)}catch(e){}}if(el("stViews"))el("stViews").textContent=f(sv)};
 showV(sv);get("scp-views").then(showV);
 document.addEventListener("click",e=>{if(!e.target.closest("#packs [data-det],#packs a.dl[data-id],#packs [data-fav],#rrow [data-go]"))return;showV(sv+1);hit("scp-views").then(showV)},true);
 const SLOT=120000;let last=-1;
@@ -884,6 +884,7 @@ $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===
 #bgVid canvas{display:none}
 #bgVid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .6s}
 #bgVid video.fade{opacity:0}
+@media (max-aspect-ratio:4/5){#bgVid canvas{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(24px) brightness(.75) saturate(1.2)}#bgVid video{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:64vh;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}} /* BGFIT_V2 */
 #bgVid:after{content:"";position:absolute;inset:0;background:linear-gradient(#07050d22,#07050d44)}
 </style>
 <div id="bgVid" aria-hidden="true"><canvas width="48" height="27"></canvas><video muted playsinline preload="auto" poster="bg/clips.jpg"></video></div>
