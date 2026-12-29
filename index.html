@@ -240,11 +240,13 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
         <button class="send" id="rSend" type="submit">Send request on Instagram</button>
       </form>
       <form id="sendForm" class="sub" hidden>
-        <label>MEGA link<input id="sLink" required maxlength="200" inputmode="url" placeholder="https://mega.nz/folder/…" autocomplete="off"></label>
-        <label>Athlete<input id="sName" required maxlength="60" placeholder="e.g. Jahmyr Gibbs" autocomplete="off"></label>
+        <label>Player<input id="sName" required maxlength="60" placeholder="e.g. Lions Jahmyr Gibbs" autocomplete="off"></label>
+        <div class="fpick"><b>Cover</b><label class="drop" for="sCover">+ Add cover</label><input id="sCover" type="file" accept="image/*" hidden><div class="thumbs" id="sCoverT"></div></div>
+        <div class="fpick"><b>Scenes <small>up to 10 pictures, smallest time first</small></b><label class="drop" for="sScenes">+ Add scenes</label><input id="sScenes" type="file" accept="image/*" multiple hidden><div class="thumbs" id="sScenesT"></div></div>
+        <label>MEGA link<input id="sLink" required maxlength="200" inputmode="url" placeholder="https://mega.nz/file/…" autocomplete="off"></label>
         <label>Sport<select id="sSport"><option>NFL</option><option>NBA</option><option>College</option><option>Other</option></select></label>
         <label>Your @ (optional)<input id="sUser" maxlength="40" placeholder="@yourname"></label>
-        <p class="snote">Have a cover? Send the picture in the same DM after you paste.</p>
+        <p class="snote">On a phone, the cover and scenes get shared with the message. If not, send the pictures in the same DM after you paste.</p>
         <button class="send" type="submit">Send pack on Instagram</button>
       </form>
     </div>
@@ -825,6 +827,9 @@ body[data-v=locked] #packs{padding-top:26px}body[data-v=locked] #limsec .subh.li
 .rtabs button{flex:1;height:42px;border:0;border-radius:10px;background:none;color:var(--mute);font:800 14px/1 Inter,sans-serif;cursor:pointer}
 .rtabs button.on{background:linear-gradient(90deg,var(--acc),var(--hot));color:#fff}
 .sub{display:grid;gap:12px}.snote{margin:0!important;font-size:13px;color:#b8a6ff!important}
+.fpick{display:grid;gap:8px}.fpick b{font:700 14px Inter,sans-serif}.fpick small{color:var(--mute);font-weight:600;margin-left:6px}
+.drop{display:grid;place-items:center;min-height:64px;border:2px dashed var(--acc);border-radius:14px;color:var(--acc);font:800 16px Inter,sans-serif;cursor:pointer}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 </style>
 <script>
 {const $=i=>document.getElementById(i),R=$("reqForm"),S=$("sendForm"),I=$("rIntro");
@@ -834,11 +839,15 @@ document.querySelectorAll(".req .rtabs button").forEach(b=>b.onclick=()=>{const 
 const isMega=u=>/^https:\/\/mega\.nz\/(file|folder)\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/.test(u.trim());
 S.addEventListener("submit",async e=>{e.preventDefault();const l=$("sLink").value.trim(),n=$("sName").value.trim();
   if(!isMega(l)){toast("Paste a full MEGA link (with the # key)");return}if(!n){toast("Type the athlete");return}
-  const u=$("sUser").value.trim();
-  const msg="HisoLogoless pack: "+n+" ("+$("sSport").value+")\nMEGA: "+l+(u?"\nFrom: "+u:"")+"\n(through the app)";
+  const u=$("sUser").value.trim(),cv=[...$("sCover").files],sc=[...$("sScenes").files].slice(0,10);
+  const msg="HisoLogoless pack: "+n+" ("+$("sSport").value+")\nMEGA: "+l+(cv.length?"\nCover: attached":"")+(sc.length?"\nScenes: "+sc.length+" attached":"")+(u?"\nFrom: "+u:"")+"\n(through the app)";
   try{await navigator.clipboard.writeText(msg)}catch(err){}
-  window.open("https://ig.me/m/isologoless","_blank","noopener");
-  S.reset();toast("Pack copied ✓ Paste it in the DM")});}
+  const files=cv.concat(sc);let shared=false;
+  if(files.length&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text:msg});shared=true}catch(err){}}
+  if(!shared)window.open("https://ig.me/m/isologoless","_blank","noopener");
+  S.reset();$("sCoverT").innerHTML=$("sScenesT").innerHTML="";toast(shared?"Shared ✓ Pick Instagram and send":files.length?"Copied ✓ Paste it, then attach your pictures":"Pack copied ✓ Paste it in the DM")});
+const prev=(inp,box,max)=>$(inp).addEventListener("change",()=>{const fs=[...$(inp).files].slice(0,max);if($(inp).files.length>max)toast("Only the first "+max+" scenes are used");$(box).innerHTML="";fs.forEach(f=>{const im=document.createElement("img");im.src=URL.createObjectURL(f);im.alt="";$(box).appendChild(im)})});
+prev("sCover","sCoverT",1);prev("sScenes","sScenesT",10);}
 </script>
 <style>/* PARTS_V1 */
 .lenp{color:#ffd23f!important;border-color:#ffd23f55!important}
@@ -909,5 +918,22 @@ function enhance(root){root.querySelectorAll("article").forEach(a=>{if(a.dataset
   ["l","r"].forEach(d=>{const b=document.createElement("button");b.type="button";b.className="scn-arw "+d;b.textContent=d==="l"?"‹":"›";b.setAttribute("aria-label",d==="l"?"Previous scene":"Next scene");
     b.onclick=e=>{e.preventDefault();e.stopPropagation();i=(i+(d==="l"?-1:1)+S.length)%S.length;show()};box.appendChild(b)});show()})}
 ["grid","limgrid"].forEach(id=>{const g=document.getElementById(id);if(!g)return;new MutationObserver(()=>enhance(g)).observe(g,{childList:true,subtree:true});enhance(g)});}</script>
+<style>/* BLUEFLOW_V1 */
+html{background:#020814!important}body{background:transparent!important}main,section,.packs,.req,.vote,.faq,.how,footer{background-color:transparent!important}
+#blueflow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#020814}
+#blueflow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+#blueflow i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,#0a3cff,transparent 65%);animation:bf1 22s ease-in-out infinite alternate}
+#blueflow i:nth-child(2){width:60vmax;height:60vmax;right:-20vmax;top:10vh;background:radial-gradient(circle,#00b4ff,transparent 65%);animation:bf2 26s ease-in-out infinite alternate}
+#blueflow i:nth-child(3){width:65vmax;height:65vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,#1e2bd8,transparent 65%);animation:bf3 30s ease-in-out infinite alternate}
+#blueflow i:nth-child(4){width:45vmax;height:45vmax;right:5vw;bottom:5vh;background:radial-gradient(circle,#5ad1ff,transparent 65%);opacity:.35;animation:bf4 24s ease-in-out infinite alternate}
+#blueflow i:nth-child(5){width:50vmax;height:50vmax;left:30vw;top:30vh;background:radial-gradient(circle,#0b1f6b,transparent 65%);opacity:.7;animation:bf2 34s ease-in-out infinite alternate-reverse}
+@keyframes bf1{to{transform:translate3d(25vw,30vh,0) scale(1.15)}}
+@keyframes bf2{to{transform:translate3d(-30vw,25vh,0) scale(.9)}}
+@keyframes bf3{to{transform:translate3d(20vw,-35vh,0) scale(1.1)}}
+@keyframes bf4{to{transform:translate3d(-25vw,-30vh,0) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){#blueflow i{animation:none}}
+.hero::before,.hero::after{display:none!important}.hero,.hero .aur{background:transparent!important}.aur{display:none!important}
+</style>
+<div id="blueflow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </body>
 </html>
