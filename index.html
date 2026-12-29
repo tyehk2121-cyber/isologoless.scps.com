@@ -894,5 +894,20 @@ body:not([data-v="packs"]) #soonsec{display:none!important}
 <script>{const P=window.__allPacks||[],ok=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||""),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const S=P.filter(p=>!p.lock&&!ok(p.link)&&p.img&&!p.soon);const sec=document.getElementById("soonsec");
 if(S.length){sec.hidden=false;document.getElementById("soonrow").innerHTML=S.map(p=>`<div class="soonc"><span>SOON</span><img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><b>${esc(p.name)}</b></div>`).join("")}}</script>
+<style>/* SCENES_V1 */
+.scn-wrap{position:relative}
+.scn-arw{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff40;background:#000b;color:#fff;font:800 18px/1 Inter,sans-serif;display:grid;place-items:center;cursor:pointer}
+.scn-arw.l{left:6px}.scn-arw.r{right:6px}
+.scn-lab{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4;padding:4px 9px;border-radius:999px;background:#000c;border:1px solid #ffffff30;color:#fff;font:800 11px/1 Inter,sans-serif;white-space:nowrap}
+</style>
+<script>{const ALL=window.__allPacks||window.__packs||[];const toS=s=>{const p=String(s||"0").split(":").map(Number);return p.reduce((a,b)=>a*60+(b||0),0)};
+function enhance(root){root.querySelectorAll("article").forEach(a=>{if(a.dataset.scn)return;const nm=a.querySelector("h3")?.textContent;const p=ALL.find(x=>x.name===nm);if(!p||!p.scenes||!p.scenes.length)return;
+  const img=a.querySelector("img");if(!img)return;a.dataset.scn=1;const box=img.parentElement;box.classList.add("scn-wrap");
+  const S=[{img:p.img,t:null}].concat(p.scenes.slice().sort((x,y)=>toS(x.t)-toS(y.t)));let i=0;
+  const lab=document.createElement("span");lab.className="scn-lab";box.appendChild(lab);
+  const show=()=>{img.src=S[i].img;lab.textContent=i===0?`Cover · ${S.length-1} scenes ›`:`Scene ${i}/${S.length-1} · ${S[i].t}`};
+  ["l","r"].forEach(d=>{const b=document.createElement("button");b.type="button";b.className="scn-arw "+d;b.textContent=d==="l"?"‹":"›";b.setAttribute("aria-label",d==="l"?"Previous scene":"Next scene");
+    b.onclick=e=>{e.preventDefault();e.stopPropagation();i=(i+(d==="l"?-1:1)+S.length)%S.length;show()};box.appendChild(b)});show()})}
+["grid","limgrid"].forEach(id=>{const g=document.getElementById(id);if(!g)return;new MutationObserver(()=>enhance(g)).observe(g,{childList:true,subtree:true});enhance(g)});}</script>
 </body>
 </html>
