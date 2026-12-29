@@ -879,21 +879,5 @@ $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===
   const b=document.getElementById("stLast"),a=document.getElementById("stLatest");if(b)b.textContent=short;
   if(a){a.title=n.name;a.href=n.lock?"#locked":"#packs";a.addEventListener("click",()=>setTimeout(()=>{const c=[...document.querySelectorAll("article.card h3")].find(h=>h.textContent===n.name);c&&c.closest("article").scrollIntoView({behavior:"smooth",block:"center"})},150))}}}
 </script>
-<style>/* BGVID_V1 */
-.hero::before,.hero::after{display:none!important}.hero{border-bottom:0!important}
-#bgVid{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#07050d;display:grid;place-items:center}
-#bgVid canvas{display:none}
-#bgVid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .6s}
-#bgVid video.fade{opacity:0}
-@media (max-aspect-ratio:4/5){#bgVid canvas{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(24px) brightness(.75) saturate(1.2)}#bgVid video{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:64vh;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}} /* BGFIT_V2 */
-#bgVid:after{content:"";position:absolute;inset:0;background:linear-gradient(#07050d22,#07050d44)}
-</style>
-<div id="bgVid" aria-hidden="true"><canvas width="48" height="27"></canvas><video muted playsinline preload="auto" poster="bg/clips.jpg"></video></div>
-<script>{const v=document.querySelector("#bgVid video"),C=["bg/c1.mp4","bg/c2.mp4","bg/c3.mp4","bg/c4.mp4"];
-const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,sd=navigator.connection&&navigator.connection.saveData;
-if(!(rm||sd)){let q=[],last=null;const next=()=>{if(!q.length){q=C.slice().sort(()=>Math.random()-.5);if(q[0]===last&&q.length>1)q.push(q.shift())}last=q.shift();return last};
-const p=()=>v.play().catch(()=>{});const go=()=>{v.classList.add("fade");setTimeout(()=>{v.src=next();v.load();p();v.classList.remove("fade")},450)};
-v.muted=true;v.src=next();p();const cv=document.querySelector("#bgVid canvas"),cx=cv.getContext("2d");let lt=0;const loop=n=>{requestAnimationFrame(loop);if(n-lt<80||v.readyState<2||document.hidden)return;lt=n;try{cx.drawImage(v,0,0,48,27)}catch(e){}};requestAnimationFrame(loop);v.addEventListener("ended",go);v.addEventListener("error",go);
-document.addEventListener("visibilitychange",()=>{document.hidden?v.pause():p()});addEventListener("touchstart",p,{once:true,passive:true})}}</script>
 </body>
 </html>
