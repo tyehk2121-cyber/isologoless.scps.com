@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <h2 class="sh"><i>★</i> SCENEPACKS</h2>
   <div class="ptools"><p class="lead">Browse every pack. All free, all 4K, all straight to MEGA.</p><input id="q" type="search" placeholder="Search player or team…" aria-label="Search packs"><div class="row3"><div class="chips" id="chips" role="toolbar" aria-label="Filter"></div><div class="chips" id="sortc" role="toolbar" aria-label="Sort"><button class="chip" data-s="new" aria-pressed="true">Newest</button><button class="chip" data-s="top" aria-pressed="false">Most downloaded</button></div></div></div>
     <div class="recent" id="recent" hidden><h4>Recently viewed</h4><div class="rrow" id="rrow"></div></div>
-    <section id="limsec" hidden><h3 class="subh lim">🔒 LOCKED SCENEPACKS <small>Comment “CODE” to get it</small></h3><form class="master" id="masterf"><div class="mtop"><b>🔑 THIS WEEK'S CODE</b><span>New code every Monday</span></div><div class="mstep"><i>1</i>Follow us</div><div class="folrow"><a class="ttfollow tt" href="https://www.tiktok.com/@isologoless_scps" target="_blank" rel="noopener">TikTok ↗</a><a class="ttfollow ig" href="https://www.instagram.com/isologoless" target="_blank" rel="noopener">Instagram ↗</a></div><div class="mstep"><i>2</i>Comment “CODE” on our TikTok or Insta to get it</div><div class="mrow"><input inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Enter code" aria-label="This week's code"><button type="submit">Unlock all</button></div><p class="mmsg" aria-live="polite"></p></form><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><a class="lockban" href="#locked"><b>🔒 LOCKED PACKS</b><span>Unlock them all with this week's code →</span></a><div class="grid" id="grid"></div>
+    <section id="limsec" hidden><h3 class="subh lim">🔒 LOCKED SCENEPACKS <small>Comment “CODE” to get it</small></h3><form class="master" id="masterf"><div class="mtop"><b>🔑 THIS WEEK'S CODE</b><span>New code every Monday</span></div><div class="mstep"><i>1</i>Follow us</div><div class="folrow"><a class="ttfollow tt" href="https://www.tiktok.com/@isologoless_scps" target="_blank" rel="noopener">TikTok ↗</a><a class="ttfollow ig" href="https://www.instagram.com/isologoless" target="_blank" rel="noopener">Instagram ↗</a></div><div class="mstep"><i>2</i>Comment “CODE” on our TikTok or Insta to get it</div><div class="mrow"><input inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Enter code" aria-label="This week's code"><button type="submit">Unlock all</button></div><p class="mmsg" aria-live="polite"></p></form><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><a class="lockban" href="#locked"><b>🔒 LOCKED PACKS</b><span>Unlock them all with this week's code →</span></a><section id="soonsec" hidden><h3 class="subh soonh">⏳ COMING SOON <small>Dropping next</small></h3><div id="soonrow"></div></section><div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
   <div class="pager" id="pager"></div>
 </main>
@@ -418,7 +418,7 @@ const packs=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const okLink=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||"");
-packs.splice(0,packs.length,...packs.filter(p=>p.lock||p.wip||/^https:\/\/mega\.(nz|io)\//i.test(p.link||"")));
+window.__allPacks=packs.slice();packs.splice(0,packs.length,...packs.filter(p=>p.lock||p.wip||/^https:\/\/mega\.(nz|io)\//i.test(p.link||"")));
 window.__packs=packs;let cat="All",page=1,counts={},sort="new";try{counts=JSON.parse(localStorage.getItem("isoMaxDl")||"{}")||{}}catch(e){counts={}}
 const isNewP=p=>!!p.added&&Date.now()-new Date(p.added+"T00:00:00-05:00").getTime()<3*864e5;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("isoFavs")||"[]"))}catch(e){}
@@ -878,5 +878,20 @@ $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===
   const b=document.getElementById("stLast"),a=document.getElementById("stLatest");if(b)b.textContent=short;
   if(a){a.title=n.name;a.href=n.lock?"#locked":"#packs";a.addEventListener("click",()=>setTimeout(()=>{const c=[...document.querySelectorAll("article.card h3")].find(h=>h.textContent===n.name);c&&c.closest("article").scrollIntoView({behavior:"smooth",block:"center"})},150))}}}
 </script>
+<style>/* SOON_V1 */
+#soonsec{margin:4px 0 18px}
+body:not([data-v="packs"]) #soonsec{display:none!important}
+.soonh{color:#7cc4ff}
+#soonrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:none}
+#soonrow::-webkit-scrollbar{display:none}
+.soonc{flex:0 0 132px;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);position:relative}
+.soonc img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:saturate(.85) brightness(.8)}
+.soonc span{position:absolute;top:6px;left:6px;padding:3px 7px;border-radius:999px;background:#000c;border:1px solid #7cc4ff88;color:#7cc4ff;font:800 9px/1 Inter,sans-serif;letter-spacing:.5px}
+.soonc b{display:block;padding:7px 8px 9px;font:400 13px/1.1 Anton,sans-serif;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:900px){.soonc{flex-basis:160px}}
+</style>
+<script>{const P=window.__allPacks||[],ok=u=>/^https:\/\/mega\.(nz|io)\//i.test(u||""),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const S=P.filter(p=>!p.lock&&!ok(p.link)&&p.img&&!p.soon);const sec=document.getElementById("soonsec");
+if(S.length){sec.hidden=false;document.getElementById("soonrow").innerHTML=S.map(p=>`<div class="soonc"><span>SOON</span><img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy"><b>${esc(p.name)}</b></div>`).join("")}}</script>
 </body>
 </html>
