@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HisoLogoless</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#09060f">
 <meta name="apple-mobile-web-app-title" content="HisoLogoless">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,7 +26,7 @@
 
 <meta name="description" content="Free logoless scenepacks for edits."><meta name="x-claude-search" content="HisoLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs with live download counts by player or league, with pages, details and FREE tags, search and filter them, and tap Download to open each pack's MEGA folder. A form at the bottom lets visitors request a player and vote on the next pack, with a live list of every request, its status (pending, done, question) and replies. Bold navy and orange, edit-community style like logoless clip pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:dark;--bg:#09060f;--card:#140e20;--line:#2a1f3d;--ink:#f5f7ff;--mute:#8f9bbd;--acc:#ff5a1f;--hot:#9b3dff}
 *{box-sizing:border-box;min-width:0}
@@ -42,8 +42,24 @@ body:not([data-v=packs]) [data-view=packs],body:not([data-v=requests]) [data-vie
 [data-view]{animation:slidein .35s ease}
 @keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 </style>
+<style>/* BLUEFLOW_V1 */
+html{background:#020814!important}body{background:transparent!important}main,section,.packs,.req,.vote,.faq,.how,footer{background-color:transparent!important}
+#blueflow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#020814}
+#blueflow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+#blueflow i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,#0a3cff,transparent 65%);animation:bf1 22s ease-in-out infinite alternate}
+#blueflow i:nth-child(2){width:60vmax;height:60vmax;right:-20vmax;top:10vh;background:radial-gradient(circle,#00b4ff,transparent 65%);animation:bf2 26s ease-in-out infinite alternate}
+#blueflow i:nth-child(3){width:65vmax;height:65vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,#1e2bd8,transparent 65%);animation:bf3 30s ease-in-out infinite alternate}
+#blueflow i:nth-child(4){width:45vmax;height:45vmax;right:5vw;bottom:5vh;background:radial-gradient(circle,#5ad1ff,transparent 65%);opacity:.35;animation:bf4 24s ease-in-out infinite alternate}
+#blueflow i:nth-child(5){width:50vmax;height:50vmax;left:30vw;top:30vh;background:radial-gradient(circle,#0b1f6b,transparent 65%);opacity:.7;animation:bf2 34s ease-in-out infinite alternate-reverse}
+@keyframes bf1{to{transform:translate3d(25vw,30vh,0) scale(1.15)}}
+@keyframes bf2{to{transform:translate3d(-30vw,25vh,0) scale(.9)}}
+@keyframes bf3{to{transform:translate3d(20vw,-35vh,0) scale(1.1)}}
+@keyframes bf4{to{transform:translate3d(-25vw,-30vh,0) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){#blueflow i{animation:none}}
+.hero::before,.hero::after{display:none!important}.hero,.hero .aur{background:transparent!important}.aur{display:none!important}
+</style>
 </head>
-<body>
+<body data-v="packs"><script>{let v=(location.hash||"#packs").slice(1);if(v==="request")v="requests";if(!["packs","locked","requests","vote"].includes(v))v="packs";document.body.dataset.v=v}</script><div id="blueflow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <style>
 #gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;grid-template-areas:"a";text-align:center;padding:24px;background:#09060f;overflow:hidden}
 #gate::before{content:"";position:absolute;inset:-30px;background:url(cover-bg.jpg) center/cover;opacity:.45;filter:blur(6px)}
@@ -920,22 +936,7 @@ function enhance(root){root.querySelectorAll("article").forEach(a=>{if(a.dataset
   ["l","r"].forEach(d=>{const b=document.createElement("button");b.type="button";b.className="scn-arw "+d;b.textContent=d==="l"?"‹":"›";b.setAttribute("aria-label",d==="l"?"Previous scene":"Next scene");
     b.onclick=e=>{e.preventDefault();e.stopPropagation();i=(i+(d==="l"?-1:1)+S.length)%S.length;show()};box.appendChild(b)});show()})}
 ["grid","limgrid"].forEach(id=>{const g=document.getElementById(id);if(!g)return;new MutationObserver(()=>enhance(g)).observe(g,{childList:true,subtree:true});enhance(g)});}</script>
-<style>/* BLUEFLOW_V1 */
-html{background:#020814!important}body{background:transparent!important}main,section,.packs,.req,.vote,.faq,.how,footer{background-color:transparent!important}
-#blueflow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#020814}
-#blueflow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
-#blueflow i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,#0a3cff,transparent 65%);animation:bf1 22s ease-in-out infinite alternate}
-#blueflow i:nth-child(2){width:60vmax;height:60vmax;right:-20vmax;top:10vh;background:radial-gradient(circle,#00b4ff,transparent 65%);animation:bf2 26s ease-in-out infinite alternate}
-#blueflow i:nth-child(3){width:65vmax;height:65vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,#1e2bd8,transparent 65%);animation:bf3 30s ease-in-out infinite alternate}
-#blueflow i:nth-child(4){width:45vmax;height:45vmax;right:5vw;bottom:5vh;background:radial-gradient(circle,#5ad1ff,transparent 65%);opacity:.35;animation:bf4 24s ease-in-out infinite alternate}
-#blueflow i:nth-child(5){width:50vmax;height:50vmax;left:30vw;top:30vh;background:radial-gradient(circle,#0b1f6b,transparent 65%);opacity:.7;animation:bf2 34s ease-in-out infinite alternate-reverse}
-@keyframes bf1{to{transform:translate3d(25vw,30vh,0) scale(1.15)}}
-@keyframes bf2{to{transform:translate3d(-30vw,25vh,0) scale(.9)}}
-@keyframes bf3{to{transform:translate3d(20vw,-35vh,0) scale(1.1)}}
-@keyframes bf4{to{transform:translate3d(-25vw,-30vh,0) scale(1.2)}}
-@media (prefers-reduced-motion:reduce){#blueflow i{animation:none}}
-.hero::before,.hero::after{display:none!important}.hero,.hero .aur{background:transparent!important}.aur{display:none!important}
-</style>
-<div id="blueflow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+
 </body>
 </html>
