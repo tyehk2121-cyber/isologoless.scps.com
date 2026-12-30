@@ -885,7 +885,7 @@ $("psX").onclick=()=>S.hidden=true;S.addEventListener("click",e=>{if(e.target===
 <script>
 {const P=(window.__packs||[]).filter(p=>p.lock||/^https:\/\/mega\./.test(p.link||""));
  if(P.length){const n=P.map((p,i)=>[p,i]).sort((a,b)=>(b[0].added||"").localeCompare(a[0].added||"")||a[1]-b[1])[0][0];
-  const parts=n.name.split(" "),short=parts.length>1&&!/^(The|All)$/.test(parts[0])?parts.slice(-1)[0]:n.name.replace(/^All Teams /,"");
+  const parts=n.name.replace(/\s+(III|II|IV|Jr\.?|Sr\.?)$/i,"").replace(/\s+\d{4}-\d{2}$/,"").split(" "),short=parts.length>1&&!/^(The|All)$/.test(parts[0])?parts.slice(-1)[0]:n.name.replace(/^All Teams /,"");
   const b=document.getElementById("stLast"),a=document.getElementById("stLatest");if(b)b.textContent=short;
   if(a){a.title=n.name;a.href=n.lock?"#locked":"#packs";a.addEventListener("click",()=>setTimeout(()=>{const c=[...document.querySelectorAll("article.card h3")].find(h=>h.textContent===n.name);c&&c.closest("article").scrollIntoView({behavior:"smooth",block:"center"})},150))}}}
 </script>
